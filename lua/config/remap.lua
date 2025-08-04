@@ -50,7 +50,6 @@ vim.keymap.set('n', '<leader>ps', ':find ')
 -- )
 
 -- vim.keymap.set("n", "<leader>h", ":CodyChat<CR>")
-vim.keymap.set("n", "<leader>t", ":CodyTask ")
 
 vim.keymap.set("v", "p", "P")
 
@@ -65,3 +64,7 @@ vim.keymap.set({ 'n', 'v' }, '<leader>k', ':Gen<CR>')
 vim.keymap.set('n', '<M-]>', ':cn<CR>')
 vim.keymap.set('n', '<M-[>', ':cp<CR>')
 -- vim.keymap.set({ 'n' }, '<leader>d', ':DevdocsOpen<CR>')
+
+vim.keymap.set('i', '<C-Space>', '<nop>')
+vim.keymap.set('i', '<C-f>', '<C-o>:set keymap=russian-jcukenwin<CR>')
+vim.keymap.set('i', '<C-d>', '<C-o>:set keymap=<CR>')

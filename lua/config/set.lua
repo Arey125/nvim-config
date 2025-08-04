@@ -21,6 +21,8 @@ vim.g.netrw_sizestyle = "H"
 vim.g.netrw_hide = 2
 vim.g.netrw_browse_split = 0
 
+vim.g.zig_fmt_autosave = 0
+
 vim.opt.hidden = true
 
 vim.opt.path:append '**'

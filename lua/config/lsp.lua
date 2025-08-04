@@ -35,7 +35,6 @@ null_ls.setup({
     sources = {
         null_ls.builtins.formatting.phpcsfixer,
     },
-    debug = true,
 })
 
 -- require('lspconfig').tsserver.setup({
@@ -76,8 +75,8 @@ require'lspconfig'.ts_ls.setup{
     plugins = {
       {
         name = "@vue/typescript-plugin",
-        location = "/home/g55060-084/.nvm/versions/node/v20.7.0/lib/node_modules/@vue/language-service",
-        languages = {"javascript", "typescript", "vue"},
+        location = "/home/g55060-084/.nvm/versions/node/v20.18.1/lib/node_modules/@vue/language-server/",
+        languages = { "vue" },
       },
     },
   },
@@ -88,4 +87,16 @@ require'lspconfig'.ts_ls.setup{
   },
 }
 
-require('lspconfig').volar.setup{}
+require('lspconfig').volar.setup({
+    on_attach = function(client)
+      client.server_capabilities.documentFormattingProvider = false
+      client.server_capabilities.documentRangeFormattingProvider = false
+    end,
+})
+
+require('lspconfig').phpactor.setup{
+    init_options = {
+        ["language_server_phpstan.enabled"] = true,
+        ["language_server_psalm.enabled"] = false,
+    }
+}

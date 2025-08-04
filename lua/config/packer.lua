@@ -2,17 +2,17 @@ return require('packer').startup(function(use)
 	use 'wbthomason/packer.nvim'
 	use 'ThePrimeagen/vim-be-good'
 
-  use {
-      'Exafunction/codeium.vim',
-      tag = '1.6.36',
-      config = function ()
-        -- Change '<C-g>' here to any keycode you like.
-          vim.keymap.set('i', '<C-Space>', function () return vim.fn['codeium#Accept']() end, { expr = true, silent = true })
-          vim.keymap.set('i', '<c-;>', function() return vim.fn['codeium#CycleCompletions'](1) end, { expr = true, silent = true })
-          vim.keymap.set('i', '<c-,>', function() return vim.fn['codeium#CycleCompletions'](-1) end, { expr = true, silent = true })
-          vim.keymap.set('i', '<c-x>', function() return vim.fn['codeium#Clear']() end, { expr = true, silent = true })
-      end
-  }
+  -- use {
+  --     'Exafunction/codeium.vim',
+  --     tag = '1.6.36',
+  --     config = function ()
+  --       -- Change '<C-g>' here to any keycode you like.
+  --         vim.keymap.set('i', '<C-Space>', function () return vim.fn['codeium#Accept']() end, { expr = true, silent = true })
+  --         vim.keymap.set('i', '<c-;>', function() return vim.fn['codeium#CycleCompletions'](1) end, { expr = true, silent = true })
+  --         vim.keymap.set('i', '<c-,>', function() return vim.fn['codeium#CycleCompletions'](-1) end, { expr = true, silent = true })
+  --         vim.keymap.set('i', '<c-x>', function() return vim.fn['codeium#Clear']() end, { expr = true, silent = true })
+  --     end
+  -- }
 
 
   use { "catppuccin/nvim", as = "catppuccin",  
@@ -161,6 +161,37 @@ return require('packer').startup(function(use)
     requires = {
       'nvimtools/none-ls-extras.nvim'
     }
+  }
+
+  use 'Marskey/telescope-sg'
+
+  use {
+    'Julian/lean.nvim',
+
+    requires = {
+      'neovim/nvim-lspconfig',
+      'nvim-lua/plenary.nvim',
+
+      -- optional dependencies:
+
+      -- a completion engine
+      --    hrsh7th/nvim-cmp or Saghen/blink.cmp are popular choices
+
+      -- 'nvim-telescope/telescope.nvim', -- for 2 Lean-specific pickers
+      -- 'andymass/vim-matchup',          -- for enhanced % motion behavior
+      -- 'andrewradev/switch.vim',        -- for switch support
+      -- 'tomtom/tcomment_vim',           -- for commenting
+    },
+  }
+
+  use {
+    "adalessa/laravel.nvim",
+    requires = {
+      "tpope/vim-dotenv",
+      "nvim-telescope/telescope.nvim",
+      "MunifTanjim/nui.nvim",
+      "kevinhwang91/promise-async",
+    },
   }
 end)
 
