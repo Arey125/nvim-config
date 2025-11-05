@@ -38,3 +38,5 @@ vim.opt.updatetime = 50
 vim.opt.undofile = true
 
 vim.opt.spell = true
+
+vim.o.winborder = 'rounded'
