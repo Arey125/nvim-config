@@ -22,8 +22,7 @@ return require('packer').startup(function(use)
   }
 
   use {
-    'nvim-telescope/telescope.nvim', tag = '0.1.6',
-  -- or                            , branch = '0.1.x',
+    'nvim-telescope/telescope.nvim',
     requires = { {'nvim-lua/plenary.nvim'} }
   }
 
@@ -41,6 +40,12 @@ return require('packer').startup(function(use)
             {'hrsh7th/nvim-cmp'},
 		}
 	}
+
+  use {
+    'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
+    lazy = false
+  }
 
   use 'hrsh7th/cmp-nvim-lsp'
   use 'hrsh7th/cmp-nvim-lua'
@@ -103,12 +108,6 @@ return require('packer').startup(function(use)
     "luukvbaal/nnn.nvim",
     config = function() require("nnn").setup() end
   }
-
-  use({
-    "nvim-treesitter/nvim-treesitter-textobjects",
-    after = "nvim-treesitter",
-    requires = "nvim-treesitter/nvim-treesitter",
-  })
 
   -- use { "chrisgrieser/nvim-spider" }
 
